@@ -1,5 +1,5 @@
 // 离线缓存：有网络时拿最新版，没网络时用上次存下的
-const C = "yn-1797649800466";
+const C = "yn-1797667893163";
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(["./", "./index.html", "./apple-touch-icon.png", "./icon-192.png", "./manifest.webmanifest"]))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {
